@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HYROX">
+<meta name="theme-color" content="#090909">
+<title>De 0 a HYROX</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-top">
+      <div class="logo">HYROX</div>
+      <div class="hdr-right">
+        <button class="nav-pill active" id="pill-train" onclick="switchView('train')">RUTINA</button>
+        <button class="nav-pill" id="pill-est" onclick="switchView('est')">EST</button>
+        <button class="nav-pill" id="pill-sim" onclick="switchView('sim')">SIM</button>
+        <button class="nav-pill" id="pill-log" onclick="switchView('log')">LOG</button>
+        <button class="nav-pill" id="pill-guia" onclick="switchView('guia')">GUÍA</button>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="view active" id="view-train"><div class="phase-row" id="phase-row"></div><div class="week-row" id="week-row"></div><div class="page" id="page"></div></div>
+<div class="view" id="view-est"><div class="page" id="est-page"></div></div>
+<div class="view" id="view-sim"><div class="page" id="sim-page"></div></div>
+<div class="view" id="view-log"><div class="log-page" id="log-page"></div></div>
+<div class="view" id="view-guia"><div class="page" id="guide-page"></div></div>
+
+<div class="gl-sheet" id="gl-sheet" onclick="if(event.target===this) closeGlossary()">
+  <div class="gl-card">
+    <div class="gl-handle"></div>
+    <div id="gl-body"></div>
+    <div class="gl-actions">
+      <button class="gl-btn" onclick="closeGlossary(); switchView('guia')">Ver toda la guía</button>
+      <button class="gl-btn gl-btn-main" onclick="closeGlossary()">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div class="gl-sheet" id="rep-sheet" onclick="if(event.target===this) closeReport()">
+  <div class="gl-card">
+    <div class="gl-handle"></div>
+    <div class="gl-cat">📤 Reporte para el coach</div>
+    <div class="gl-term">Revisa, añade dudas y pégalo en el chat</div>
+    <textarea id="rep-text" class="log-textarea rep-text"></textarea>
+    <div class="gl-actions">
+      <button class="gl-btn" id="rep-share" onclick="shareReport()">Compartir…</button>
+      <button class="gl-btn gl-btn-main" id="rep-copy" onclick="copyReport()">Copiar</button>
+    </div>
+  </div>
+</div>
+
+<div class="tbar">
+  <div class="tbar-inner">
+    <div class="tnum" id="tnum">0:00</div>
+    <div class="tpres">
+      <button class="tpre" onclick="tSet(45,this)">45"</button>
+      <button class="tpre" onclick="tSet(60,this)">1'</button>
+      <button class="tpre" onclick="tSet(90,this)">1'30</button>
+      <button class="tpre" onclick="tSet(120,this)">2'</button>
+    </div>
+    <button class="tbtn t-rst" onclick="tReset()" aria-label="Reiniciar">↺</button>
+    <button class="tbtn t-go" id="tgo" onclick="tToggle()">INICIAR</button>
+  </div>
+</div>
+
+<script src="js/plan.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
